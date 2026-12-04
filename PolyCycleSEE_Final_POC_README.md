@@ -1,4 +1,4 @@
-# PolyCycleSEE — Polyester's Hidden Identity
+# PolyCycle♻️SEE — Polyester's Hidden Identity
 
 **Know Your Fabric. Rethink Your Waste.**
 
