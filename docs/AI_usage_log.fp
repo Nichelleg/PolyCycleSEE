@@ -81,3 +81,53 @@ processing, and global average pooling.
 MobileNetV2 feature extraction pipeline on six textile
 photographs. All six produced valid feature vectors, with
 an average processing time of 0.3325 seconds per image.
+---
+### December 3, 2026 — Multimodal Fusion and Information Weighting
+
+**AI Tool:** ChatGPT
+
+**Purpose:** Implement and evaluate a multimodal classification
+architecture combining RGB visual features and NIR spectral
+reflectance measurements.
+
+**AI Recommendation:** Use feature-level fusion with independent
+preprocessing branches implemented through scikit-learn's
+ColumnTransformer. Apply PCA whitening and investigate
+different numerical weights for the RGB modality.
+
+Use training-set cross-validation to optimize RGB dimensionality,
+modality weighting, and SVM regularization.
+
+**What I Learned:** Multimodal AI does not necessarily improve
+predictive performance simply by incorporating additional
+sources of information.
+
+I learned how nested pipelines, ColumnTransformer, PCA whitening,
+and modality weighting can be used to integrate fundamentally
+different feature representations.
+
+I also learned that statistical outliers in experimental results
+are not necessarily erroneous observations and should not be
+removed simply because they represent poor model performance.
+
+**Application:** Developed a feature-level fusion classifier
+and evaluated 36 hyperparameter configurations.
+
+The selected configuration retained five RGB components and
+ten NIR components, with an RGB feature weight of 0.25 and
+an SVM C value of 0.1.
+
+Optimization improved validation macro F1 from 0.8378 to
+0.8932. The final held-out macro F1 was 0.6500, compared
+with 0.7143 for NIR alone.
+
+Fusion preserved the three improvements made by NIR over
+RGB but introduced one additional classification error.
+
+The experiment challenged my initial expectation that
+multimodal classification would necessarily outperform
+either individual modality.
+
+These findings demonstrated the importance of empirical
+evaluation when making AI architecture and system design
+decisions.
