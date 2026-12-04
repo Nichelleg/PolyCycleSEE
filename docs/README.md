@@ -1,312 +1,253 @@
-# PolyCycle♻️SEE
-## AI-Powered Textile Identification & Recycling Awareness
-### *Know Your Fabric. Rethink Your Waste.*
+# PolyCycle♻️SEE — Polyester's Hidden Identity
 
-**Project Creator & Developer:** Nichelle Graf
+### **Know Your Fabric. Rethink Your Waste.**
 
-**Course:** ITAI 1378 – Computer Vision | Fall 2026  
-**Institution:** Houston City College  
-**Project Status:** Midterm Project Blueprint – Planning & Research
-**Project Tier:** 2 — Advanced
+> You recycle plastic bottles. But what about the plastic you're wearing?
 
-PolyCycleSEE is proposed as Tier 2 because it integrates computer vision, NIR spectral classification, and multimodal AI analysis rather than relying on a single classification model.
-___
+**Project creator and developer:** Nichelle Graf  
+**Course:** ITAI 1378 — Computer Vision | Houston City College | Fall 2026
+**Instructor:** Professor Patricia McManus
+**Tier:** 2 — Transfer learning and custom classification  
+**Status:** Working, evaluated proof of concept; final presentation and video packaging in progress.
 
-## Project Overview
-**ONE SENTENCE:**
-PolyCycleSEE combines computer vision, near-infrared (NIR) spectroscopy, and artificial intelligence to analyze textile        images and spectral measurements, estimate fabric composition, and help consumers make informed decisions about textile        reuse and recycling.
-___
-PolyCycleSEE is a proposed consumer-focused application that explores
-the integration of computer vision, near-infrared (NIR) spectroscopy,
-and artificial intelligence to identify textile fiber composition
-and promote awareness of textile waste.
+[![Open final notebook in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Nichelleg/PolyCycleSEE/blob/main/notebooks/04_PolyCycleSEE_Multimodal_Fusion.ipynb)
 
-The long-term vision is a smartphone application that could identify
-polyester-containing garments, educate consumers about the
-environmental impact of synthetic textiles, and connect them
-with appropriate recycling opportunities.
+## 1. The problem
 
-The project is inspired by emerging technologies such as
-Fraunhofer IPMS's miniature NIR spectrometer for textile
-identification and Carbios' enzymatic PET recycling process.
+Polyester is a plastic-based textile fiber, yet discarded clothing is not as readily recognized as plastic waste as bottles and packaging. Textile recycling facilities and sorting operators need reliable information about fiber composition because visually similar fabrics may contain very different materials. Incorrect sorting can contaminate material streams, increase manual inspection and reprocessing, and reduce the suitability of textiles for particular recycling processes.
 
----
+PolyCycleSEE investigates whether computer vision and near-infrared (NIR) spectroscopy can support textile composition identification. Its longer-term vision is to help both recycling operators and consumers make better-informed decisions about textile waste.
 
-## Problem Statement
+## 2. What was built
 
-Millions of tons of discarded textiles enter landfills annually,
-including clothing manufactured from polyester, a synthetic
-material derived from petroleum-based PET plastic.
+The final proof of concept compares three binary classifiers using RGB photographs, short-wave infrared (SWIR) spectral reflectance measurements, and feature-level fusion of both modalities. An interactive Google Colab demonstration allows users to select a reserved textile sample, view its photograph and spectral signature, and generate live predictions from all three trained models.
 
-Although consumers generally recognize plastic bottles as
-recyclable materials, many may not realize that their clothing
-contains similar plastic-based polymers. This lack of awareness,
-combined with limited textile recycling infrastructure and
-difficulties identifying fiber composition, contributes to
-the disposal of potentially recoverable materials.
+The classification categories are:
 
-PolyCycleSEE seeks to bridge the gap between emerging textile recycling technologies and consumer participation by exploring how computer vision, near-infrared (NIR) spectroscopy, and artificial intelligence can work together to identify polyester-containing garments, increase awareness of their environmental impact, and help consumers make more informed decisions about textile disposal and recycling.
-
----
-
-## Proposed Solution
-
-PolyCycleSEE envisions an AI-assisted textile identification system
-that combines computer vision with near-infrared (NIR)
-spectroscopy to identify fabric composition.
-
-The proposed system would:
-
-1. Use computer vision to identify a garment and locate
-   relevant fabric regions for analysis.
-2. Incorporate NIR spectral information to help distinguish
-   polyester from other textile fibers and identify blends.
-3. Apply machine learning to classify materials based on
-   available visual and spectral data.
-4. Provide consumers with information about identified
-   materials, environmental considerations, and potential
-   recycling pathways.
-
-The long-term vision is to integrate these capabilities into
-an accessible smartphone application.
-
-For the Computer Vision course, PolyCycleSEE will focus on
-developing and evaluating a feasible proof of concept using
-publicly available textile image and spectral datasets.
-
----
-
-## Technical Approach
-
-PolyCycleSEE will investigate a multimodal approach to textile
-identification, combining conventional RGB images with
-near-infrared (NIR) spectral information.
-
-The proposed workflow includes:
-
-- **Computer Vision:** Analyze textile images to identify
-  fabric regions and extract visual features.
-- **Spectral Analysis:** Explore NIR measurements to distinguish
-  textile fibers that may appear visually similar.
-- **Machine Learning:** Investigate classification models
-  suitable for identifying polyester and polyester blends.
-- **Multimodal Integration:** Evaluate how visual and spectral
-  information could complement each other to improve
-  material identification.
-
-The initial proof of concept will use publicly available
-datasets and free, open-source Python libraries.
-
-Specific models and evaluation methods will be selected
-after examining dataset structure, labels, and compatibility.
-
----
-
-## Dataset & Data Sources
-
-### Primary Dataset: OpenTextile-NIR (2026)
-
-PolyCycleSEE will use OpenTextile-NIR, a publicly available
-research dataset designed to support automated textile
-identification, sorting, and recycling.
-
-**Source:** https://zenodo.org/records/18269172
-
-The dataset provides:
-
-- **71 textile samples** with documented fiber compositions.
-- **71 RGB photographs** captured using a smartphone camera.
-- **Near-infrared hyperspectral imaging data** containing
-  material-specific spectral information.
-- **Fiber composition labels** identifying materials such as
-  polyester, cotton, viscose, wool, and elastane.
-- **Polyester concentration data**, including pure polyester
-  fabrics and polyester blends.
-
-### Preliminary Data Exploration
-
-Initial examination of the composition labels identified:
-
-- 8 samples labeled as 100% polyester.
-- 54 samples containing polyester blends.
-- 9 samples without a recorded polyester percentage.
-
-The RGB archive contains 71 JPEG photographs,
-each approximately 1875 × 1832 pixels.
-
-A preliminary comparison identified 70 exact filename matches
-between the image archive and the composition records.
-One naming inconsistency requires further investigation.
-
-### Dataset Limitations
-
-The dataset contains only 71 physical textile samples,
-despite providing millions of spectral measurements.
-
-This creates limitations for model training and evaluation.
-
-Potential challenges include:
-
-- Small sample size for image classification.
-- Uneven representation of polyester and non-polyester fabrics.
-- Possible differences between reported and actual
-  fiber compositions.
-- Risk of data leakage when multiple measurements originate
-  from the same textile sample.
-- One unresolved image-to-label filename discrepancy.
-
-### Planned Data Preparation
-
-The initial preparation process will include:
-
-1. Validate sample identifiers and composition labels.
-2. Examine the distribution of textile fiber percentages.
-3. Resize and normalize RGB images for model input.
-4. Explore appropriate spectral preprocessing techniques.
-5. Separate training and evaluation data by physical
-   textile sample to minimize data leakage.
-
-The initial proof of concept will prioritize a manageable
-subset of the available data rather than downloading
-the complete hyperspectral archive.
-
----
-
-## Proposed Models & Evaluation
-
-PolyCycleSEE will investigate three complementary approaches
-to textile identification using the OpenTextile-NIR dataset.
-
-### 1. RGB Computer Vision Model
-
-A pretrained MobileNetV2 convolutional neural network (CNN)
-will be explored for extracting visual features from fabric
-photographs.
-
-Transfer learning will reduce the need to train a deep
-learning model from scratch.
-
-### 2. NIR Spectral Classification
-
-A Support Vector Machine (SVM) will be explored for
-classifying textile composition using near-infrared
-spectral measurements.
-
-Spectral preprocessing and feature scaling will be
-evaluated as part of this approach.
-
-### 3. Multimodal Feature Fusion
-
-PolyCycleSEE will investigate combining RGB image features
-with NIR spectral features in a classification model.
-
-This approach will explore whether integrating visual
-and spectral information improves textile identification
-compared with either modality alone.
-
-### Evaluation Strategy
-
-The proposed models will be evaluated using:
-
-- Classification accuracy.
-- Precision, recall, and F1-score.
-- Confusion matrices.
-- Comparison of RGB-only, NIR-only, and combined models.
-- Inference time, where practical.
-
-Training and evaluation data will be separated by
-physical textile sample to reduce data leakage.
-
-### Preliminary Success Criteria
-
-The initial goal is to demonstrate a reproducible
-computer vision proof of concept that processes textile
-images and generates interpretable classification results.
-
-A preliminary quantitative target is an F1-score of
-at least 0.70 on a clearly defined textile classification
-task, subject to dataset feasibility and class balance.
-
-The project will also investigate whether combining
-RGB and NIR information improves performance over
-the individual approaches.
-
-Results will be reported with appropriate limitations
-given the small number of independent textile samples.
-
----
-
-## Development Milestones
-
-### Phase 1: Research & Planning
-- Define the problem and project objectives.
-- Research textile recycling and identification technologies.
-- Identify and examine publicly available datasets.
-- Develop the Midterm Blueprint and technical approach.
-
-### Phase 2: Data Preparation
-- Validate image filenames and composition labels.
-- Explore fiber composition distributions.
-- Preprocess RGB images.
-- Examine and prepare NIR spectral measurements.
-- Establish appropriate training and evaluation splits.
-
-### Phase 3: Computer Vision Development
-- Implement a pretrained MobileNetV2 model.
-- Extract features from textile photographs.
-- Train and evaluate an initial classification model.
-- Document results and limitations.
-
-### Phase 4: Spectral Analysis & Integration
-- Develop an SVM baseline using NIR spectral features.
-- Investigate combining RGB and NIR features.
-- Compare individual and multimodal approaches.
-- Evaluate classification performance and inference time.
-
-### Phase 5: Final Evaluation & Documentation
-- Refine the working proof of concept.
-- Prepare visualizations and model comparisons.
-- Document findings, limitations, and future improvements.
-- Complete the final demonstration and project report.
-
----
-
-## Risks & Contingency Plans
-
-| Potential Risk | Mitigation / Fallback |
+| Class | Reported polyester content |
 |---|---|
-| Limited number of textile samples | Use pretrained models, avoid training a CNN from scratch, and clearly report evaluation limitations. |
-| Imbalanced material compositions | Examine class distributions and select an appropriate classification task and metrics. |
-| Data leakage between measurements | Split training and evaluation data by physical textile sample. |
-| RGB images may not reliably identify fiber composition | Treat visual classification as an exploratory baseline and investigate NIR as complementary evidence. |
-| Large hyperspectral files | Begin with available CSV spectral measurements rather than full hyperspectral image cubes. |
-| Incomplete or inconsistent sample identifiers | Validate image-to-label matches and exclude unresolved records from supervised training. |
-| Multimodal integration proves infeasible | Deliver a working RGB computer vision demonstration and document NIR integration as future development. |
-| Limited development time or computing resources | Use Google Colab, lightweight pretrained models, and manageable datasets. |
+| 0 — Lower polyester | Less than 50% |
+| 1 — Higher polyester | At least 50% |
 
----
+The 50% boundary is an experimental classification threshold, not an established recycling acceptance standard. The models predict categories, not exact fiber percentages. The demonstration uses previously acquired sensor measurements rather than live spectroscopy hardware.
 
-## Tools & Development Environment
+**Key finding:** NIR alone achieved the strongest performance in this experiment. Adding visual features did not improve performance beyond the selected NIR-only model.
 
-- **Google Colab:** Notebook development and experimentation.
-- **Python:** Primary programming language.
-- **TensorFlow / Keras:** MobileNetV2 and transfer learning.
-- **scikit-learn:** SVM classification and evaluation.
-- **NumPy / pandas:** Data preparation and analysis.
-- **OpenCV / Pillow:** Image processing.
-- **Matplotlib:** Visualizations.
-- **GitHub:** Version control and project documentation.
+## 3. Demo and project materials
 
-The project will use free and open-source tools.
+- [Final interactive notebook](notebooks/04_PolyCycleSEE_Multimodal_Fusion.ipynb) — cumulative implementation, evaluation, interactive demo (Section 9), and timing benchmark (Section 10).
+- **Narrated demo video (3–5 minutes):** Link pending recording and upload.
+- **Final presentation:** Pending upload to `docs/presentation.pdf`.
+- [Original Midterm Blueprint](docs/MD_Graf_Nichelle_ITAI1378.pdf)
+- [AI usage log](docs/AI_usage_log.md)
 
----
+Suggested demonstration samples:
 
-## Project Deliverables
+| Sample | Reported polyester | RGB | NIR | Fusion |
+|---|---:|---|---|---|
+| `sample_2-1` | 65% | Correct | Correct | Correct |
+| `sample_47-1` | 0% | Incorrect | Correct | Correct |
+| `sample_30-1` | 49% | Incorrect | Incorrect | Incorrect |
+| `sample_40-1` | 50% | Correct | Correct | Incorrect |
 
-- Public GitHub repository with documentation.
-- Data source information and preparation notes.
-- Reproducible Google Colab notebook.
-- Working computer vision proof of concept.
-- Model evaluation and visualizations.
-- Midterm Blueprint presentation.
-- Final project demonstration and report.
+These are examples from the evaluated test set, not new external validation samples.
+
+## 4. Technical approach
+
+Tier 2 was selected because the system reuses a pretrained neural network for visual feature extraction and trains custom classifiers on labeled textile data rather than training a deep neural network from scratch.
+
+### System architecture
+
+```text
+RGB photograph                         NIR spectrum
+       |                                     |
+Resize + MobileNetV2 preprocessing     288 reflectance values
+       |                                     |
+Frozen MobileNetV2                           |
+       |                                     |
+1,280 visual features                        |
+       |                                     |
+       +---- RGB-only classifier             +---- NIR-only classifier
+       |     StandardScaler / PCA / SVM      |     StandardScaler / PCA / SVM
+       |                                     |
+       +----------- Feature-level fusion ----+
+                             |
+             Separate scaling + PCA whitening
+                 + modality feature weighting
+                             |
+                   Concatenated components
+                             |
+                         Linear SVM
+                             |
+               Lower / higher polyester class
+```
+
+### Selected model configurations
+
+| Component | RGB only | NIR only | Multimodal fusion |
+|---|---|---|---|
+| Original features | 1,280 | 288 | 1,568 |
+| StandardScaler | Yes | Yes | Independent branches |
+| PCA components | 15 | 10 | 5 RGB + 10 NIR |
+| PCA whitening | No | No | Yes |
+| Feature weights | — | — | RGB: 0.25; NIR: 1.0 |
+| SVM kernel | Linear | Linear | Linear |
+| SVM C | 0.01 | 10.0 | 0.1 |
+| Class weights | Balanced | Balanced | Balanced |
+
+MobileNetV2 uses frozen ImageNet-pretrained weights with its original classification head removed and global average pooling. Photographs are resized to 224 × 224 pixels and normalized using MobileNetV2 preprocessing. Only the downstream scikit-learn classifiers and fitted preprocessing transformations are trained on the textile data.
+
+The fusion architecture uses a `ColumnTransformer` to process the two feature groups independently before concatenation. The RGB weight scales transformed features; it is not a percentage of the final classification decision.
+
+**Tools:** Python, Google Colab, TensorFlow/Keras, scikit-learn, NumPy, Pandas, Pillow, Matplotlib, Seaborn, ipywidgets, joblib, GitHub, and Google Drive.
+
+## 5. Dataset and data preparation
+
+**Source:** [OpenTextile-NIR (2026), Zenodo record 18269172](https://zenodo.org/records/18269172).  
+**Associated data paper:** [DOI: 10.1016/j.dib.2026.112559](https://doi.org/10.1016/j.dib.2026.112559).
+
+The source includes RGB photographs, spectral measurements, and supplier-reported fiber composition percentages. The mean spectral CSV provides 288 wavelength measurements from 953.04 to 2547.64 nm. Using these precomputed spectra avoided downloading and processing the 10.8 GB raw hyperspectral archive.
+
+| Preparation step | Remaining records |
+|---|---:|
+| Original dataset | 71 |
+| Exclude 11 source-flagged outliers and 3 unknown compositions | 57 |
+| Exclude one unmatched RGB/metadata identifier | 56 |
+| Final common RGB/NIR dataset | **56** |
+
+Data preparation included delimiter correction, composition-total validation, missing-value treatment, identifier uniqueness checks, and one-to-one joins. Five blank polyester values were interpreted as zero only after confirming that other reported fiber percentages totaled 100% for those unflagged records.
+
+The photograph identifier `sample_45-1-2` did not match the metadata identifier `sample_45-2-1`. The unmatched records were excluded rather than assuming they referred to the same textile. All 56 remaining RGB records had matching spectral measurements. No missing or infinite spectral values were found.
+
+### Experimental design
+
+| Partition | Lower polyester | Higher polyester | Total |
+|---|---:|---:|---:|
+| Training (75%) | 15 | 27 | 42 |
+| Test (25%) | 5 | 9 | 14 |
+| Total | 20 | 36 | 56 |
+
+- All three models use the same sample assignments and classification targets.
+- Stratified splitting and five-fold cross-validation use random seed 42.
+- No full sample identifier appears in both training and test partitions. Related specimen variants, if present, would warrant an additional group-level leakage audit.
+- Scaling, PCA, and classifier fitting occur within scikit-learn pipelines during cross-validation.
+- GridSearchCV selects hyperparameters using training-set macro F1 (20 configurations each for RGB and NIR; 36 for fusion).
+- A majority-class Dummy Classifier provides a reference baseline.
+- Test results were inspected sequentially for descriptive analysis but were not used for hyperparameter selection.
+
+## 6. Results versus Blueprint targets
+
+### Classification performance
+
+| Metric | Dummy | RGB | NIR | Fusion |
+|---|---:|---:|---:|---:|
+| Initial cross-validation macro F1 | 0.3908 | 0.4667 | 0.8728 | 0.8378 |
+| Optimized cross-validation macro F1 | — | 0.5760 | **0.9432** | 0.8932 |
+| Held-out macro F1 | 0.3913 | 0.4750 | **0.7143** | 0.6500 |
+| Test accuracy | 64.29% | 57.14% | **78.57%** | 71.43% |
+| Balanced accuracy | 50.00% | 48.89% | **70.00%** | 64.44% |
+| Correct test predictions | 9/14 | 8/14 | **11/14** | 10/14 |
+
+Macro F1 gives equal importance to both classes by averaging their individual F1 scores. This is useful because the higher-polyester class is more common in the dataset.
+
+### Software inference performance
+
+| Architecture | Mean (sec/sample) | Maximum (sec/sample) | All samples within 2 sec? |
+|---|---:|---:|---|
+| RGB | 0.1783 | 0.1917 | Yes |
+| NIR | 0.0017 | 0.0019 | Yes |
+| Fusion | 0.1804 | 0.1939 | Yes |
+
+Measured on the 14 reserved test samples in a warmed-up Colab runtime. RGB includes image loading, preprocessing, CNN feature extraction and classifier prediction. Fusion combines the measured RGB extraction and spectral retrieval times with its own concatenation and classification time. Model initialization, physical sensor acquisition and visualization rendering are excluded.
+
+| Blueprint objective | Outcome |
+|---|---|
+| Macro F1 ≥ 0.70 | **Achieved by NIR (0.7143)**; RGB and fusion fell short |
+| Inference ≤ 2 seconds per sample | **Achieved by all three** for the measured software workflow |
+| Compare RGB, NIR and fusion using consistent partitions | Achieved |
+| Report precision, recall, F1 and confusion matrices | Achieved in the notebooks |
+| Working notebook proof of concept | Achieved |
+| Fusion improves over individual modalities | Not supported by the current results |
+
+## 7. Error analysis and findings
+
+RGB misclassified six test samples. NIR corrected three of those errors, including a blue textile containing 0% reported polyester (`sample_47-1`). The same sample was correctly classified by fusion.
+
+The remaining three NIR errors involved fabrics containing 45%, 47% and 49% polyester. Fusion did not correct any of these errors and introduced one additional error on a fabric containing exactly 50% polyester.
+
+All NIR and fusion errors occurred within five percentage points of the experimental threshold. NIR achieved 100% recall for the higher-polyester class but only 40% recall for the lower-polyester class. These findings highlight the risk of misrouting textiles even when aggregate model performance meets a preliminary target.
+
+Although both spectral architectures outperformed RGB on macro F1, NIR alone delivered the strongest overall performance and the shortest measured software inference time. The difference between NIR and fusion is only one correctly classified sample, so it does not establish universal superiority. The results favor NIR as the primary classification modality for this particular proof of concept.
+
+## 8. Changes from the Blueprint and engineering judgment
+
+| Blueprint / development issue | Implemented decision |
+|---|---|
+| Small dataset and class imbalance | Use a binary ≥50% target, balanced class weights, frozen CNN features, PCA and macro F1. |
+| Large raw hyperspectral archive | Use the source's precomputed mean spectral measurements. |
+| Dark fabrics difficult to distinguish visually | Explore contrast enhancement; document the visual limitation rather than treating it as proof of composition. |
+| RGB overfitting and weak generalization | Apply training-only hyperparameter optimization and preserve the initial baseline for comparison. |
+| Unequal modality dimensions | Use separate PCA branches, whitening and feature weighting in the fusion model. |
+| Multimodal performance expectation | Retain and report the actual outcome: NIR alone performed better in this experiment. |
+| Risk of fusion integration delays | Complete and evaluate the RGB fallback first, then implement NIR and fusion successfully. |
+
+The final system retains the three architectures proposed in the Blueprint. The implementation choices above were made to control scope, maintain reproducibility, and honestly evaluate the evidence rather than force a preferred result.
+
+## 9. How to run the project
+
+### Environment
+
+The notebooks were developed in Google Colab with Python and TensorFlow/Keras (TensorFlow 2.21.0 was reported during development). Colab provides the primary dependencies; consult the repository's `requirements.txt` once added for the dependency list.
+
+1. Download `RGB.zip`, `ground_truth_final.csv` and `swir_mean_spectra.csv` from the [OpenTextile-NIR dataset](https://zenodo.org/records/18269172). The optional `example_file_reading.py` provides source reference code. The large `SWIR-HSI.zip` archive is not required.
+2. In Google Drive, create `MyDrive/PolyCycleSEE/data/raw/` and place the three required files there using their original filenames (remove any duplicate-download suffix such as `(1)`).
+3. Open the [final cumulative notebook in Colab](https://colab.research.google.com/github/Nichelleg/PolyCycleSEE/blob/main/notebooks/04_PolyCycleSEE_Multimodal_Fusion.ipynb).
+4. Mount Google Drive when prompted. If your storage location differs, update `RAW_DATA` in the notebook.
+5. Select **Runtime → Run all** to reproduce the data preparation, training, evaluation and saved outputs. Internet access is required to obtain MobileNetV2 pretrained weights if they are not cached.
+6. Navigate to **Section 9 — Interactive Proof of Concept** and select a textile from the dropdown. Section 10 contains inference benchmarking.
+
+The interactive widget requires a live notebook runtime; GitHub's static notebook preview does not execute the application. The notebook saves fitted scikit-learn pipelines and results to persistent Google Drive storage. Treat joblib model files as trusted-only artifacts when loading them.
+
+## 10. Repository organization
+
+### Development notebooks
+
+| Notebook | Milestone |
+|---|---|
+| [01 — First Working Demo](notebooks/01_PolyCycleSEE_First_Working_Demo.ipynb) | Pretrained visual feature extraction demonstrated |
+| [02 — RGB Classification](notebooks/02_PolyCycleSEE_RGB_Classification.ipynb) | Validated dataset, trained and evaluated RGB classifier |
+| [03 — NIR Classification](notebooks/03_PolyCycleSEE_NIR_Classification.ipynb) | Spectral classifier and comparative error analysis |
+| [04 — Multimodal Fusion](notebooks/04_PolyCycleSEE_Multimodal_Fusion.ipynb) | Complete cumulative proof of concept, evaluation, demo and benchmarking |
+
+### Documentation and outputs
+
+- `data/README.md` — dataset information.
+- `docs/` — original Blueprint, proposal, AI usage log and final presentation (pending).
+- `results/` — planned repository location for exported metric tables, sample predictions and visualizations. Outputs are generated by the notebook in Google Drive; repository upload is pending.
+- `requirements.txt` — dependency list to be added during final packaging.
+
+The generated results include `final_comparative_metrics.csv`, `final_comparative_predictions.csv`, `sample_partitions.csv`, `inference_timing_summary.csv`, `comparative_confusion_matrices.png`, and `rgb_nir_failure_comparison.png`.
+
+## 11. Milestone status
+
+| Blueprint phase | Actual outcome | Status |
+|---|---|---|
+| Blueprint | Research, technical plan and GitHub setup | Complete |
+| First Working Demo | Frozen MobileNetV2 feature extraction | Complete |
+| Make It Yours | Data validation, RGB and NIR models, multimodal integration | Complete |
+| Improve & Measure | Hyperparameter optimization, comparative evaluation, error analysis and benchmarking | Complete |
+| Package & Present | Interactive demo, README and AI log; final video, presentation and exported results | In progress |
+
+## 12. Limitations and future directions
+
+This is an educational proof of concept, not a production-ready textile sorting system. The dataset contains only 56 eligible records, including 14 held-out test records. Fiber compositions are supplier-reported rather than independently laboratory-verified. The 50% classification boundary is experimental, the test set has been examined sequentially, and differences in preprocessing architectures limit causal conclusions about modality contribution. Physical sensor acquisition and industrial operating conditions were not tested.
+
+Future research could expand the dataset with independently verified fiber compositions, evaluate higher-resolution textile texture representations, investigate alternative fusion and spectral preprocessing methods, and validate against new physical samples. Uncertainty-aware classification and human review could help handle ambiguous compositions, subject to independent calibration and evaluation. RGB may also be useful for related tasks such as textile condition or defect assessment even if it does not improve polyester classification in this experiment.
+
+## 13. AI assistance and acknowledgments
+
+ChatGPT assisted with planning, code development, debugging, conceptual explanations, experimental design and documentation. Microsoft Bing AI Mode also supported the initial research. The development process, decisions, observed results and learning reflections are documented in the [AI usage log](docs/AI_usage_log.md). The developer executed the notebooks, inspected the results and participated in the design and evaluation decisions.
+
+Acknowledgment: OpenTextile-NIR dataset researchers, the open-source software communities, and the ITAI 1378 Computer Vision course at Houston City College.
+
+**PolyCycleSEE — Know Your Fabric. Rethink Your Waste.**
