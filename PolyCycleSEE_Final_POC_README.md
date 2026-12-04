@@ -1,6 +1,6 @@
 # PolyCycle♻️SEE — Polyester's Hidden Identity
 
-**Know Your Fabric. Rethink Your Waste.**
+### **Know Your Fabric. Rethink Your Waste.**
 
 > You recycle plastic bottles. But what about the plastic you're wearing?
 
