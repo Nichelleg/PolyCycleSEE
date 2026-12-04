@@ -131,3 +131,26 @@ either individual modality.
 These findings demonstrated the importance of empirical
 evaluation when making AI architecture and system design
 decisions.
+---
+### December 3, 2026 — Interactive Demonstration and Benchmarking
+
+**AI Tool:** ChatGPT
+
+**Purpose:** Integrate the trained classifiers into an
+interactive proof of concept and evaluate inference speed.
+
+**AI Recommendation:** Use ipywidgets to create an interactive
+sample selector in Colab, reuse trained classification
+pipelines, and benchmark warmed-up software inference.
+
+**What I Learned:** Trained models can be integrated into
+a user-facing application without repeating model training.
+I also learned the importance of distinguishing software
+inference performance from complete physical system performance.
+
+**Application:** Successfully implemented an interactive
+demonstration displaying textile photographs, spectral
+signatures, and live predictions from all three classifiers.
+
+All three architectures achieved inference times below
+the Blueprint target of two seconds per sample.
