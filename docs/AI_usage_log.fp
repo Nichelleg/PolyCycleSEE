@@ -1,6 +1,7 @@
-### December 3, 2026 — Project Implementation and Dataset Acquisition
-
+## December 3, 2026 
 **AI Tool:** ChatGPT
+
+### **Entry #1 — Project Implementation and Dataset Acquisition:**
 
 **Purpose:** Develop a manageable implementation strategy for
 transitioning PolyCycleSEE from the Midterm Blueprint to a
@@ -24,9 +25,7 @@ Google Colab, extracted the RGB archive programmatically,
 and confirmed the presence of 71 textile photographs.
 
 ---
-### December 3, 2026 — Visual Data Inspection and Contrast Enhancement
-
-**AI Tool:** ChatGPT
+### **Entry #2 — Visual Data Inspection and Contrast Enhancement**
 
 **Purpose:** Investigate why two of the six displayed textile
 photographs appeared to contain no visible fabric samples.
@@ -53,9 +52,7 @@ and 9-1. Preserved the original source images and identified
 contrast enhancement and background removal as potential
 preprocessing experiments requiring further evaluation.
 ---
-### December 3, 2026 — Transfer Learning and Feature Extraction
-
-**AI Tool:** ChatGPT
+### **Entry #3 — Transfer Learning and Feature Extraction**
 
 **Purpose:** Develop a working computer vision pipeline using
 pretrained MobileNetV2 to extract visual features from textile
@@ -82,9 +79,7 @@ MobileNetV2 feature extraction pipeline on six textile
 photographs. All six produced valid feature vectors, with
 an average processing time of 0.3325 seconds per image.
 ---
-### December 3, 2026 — Multimodal Fusion and Information Weighting
-
-**AI Tool:** ChatGPT
+### **Entry #4 — Multimodal Fusion and Information Weighting**
 
 **Purpose:** Implement and evaluate a multimodal classification
 architecture combining RGB visual features and NIR spectral
@@ -132,9 +127,7 @@ These findings demonstrated the importance of empirical
 evaluation when making AI architecture and system design
 decisions.
 ---
-### December 3, 2026 — Interactive Demonstration and Benchmarking
-
-**AI Tool:** ChatGPT
+### **Entry #5 — Interactive Demonstration and Benchmarking**
 
 **Purpose:** Integrate the trained classifiers into an
 interactive proof of concept and evaluate inference speed.
