@@ -1,18 +1,20 @@
 # PolyCycle♻️SEE — Polyester's Hidden Identity
 
-### **Know Your Fabric. Rethink Your Waste.**
+## **Know Your Fabric. Rethink Your Waste.**
 
-> You recycle plastic bottles. But what about the plastic you're wearing?
+> ### You recycle plastic bottles. But what about the plastic you're wearing?
 
 **Project creator and developer:** Nichelle Graf  
 
-**Course:** ITAI 1378 — Computer Vision | Houston City College | Fall 2026
+**Course:** ITAI 1378 — Computer Vision AI | Houston City College | Fall 2026
 
 **Instructor:** Professor Patricia McManus
 
 **Tier:** 2 — Transfer learning and custom classification  
 
 **Status:** Working, evaluated proof of concept; experimental results and notebooks available. Narrated demo video and final presentation not yet submitted.
+
+---
 
 [![Open final notebook in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Nichelleg/PolyCycleSEE/blob/main/notebooks/04_PolyCycleSEE_Multimodal_Fusion.ipynb)
 
