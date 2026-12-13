@@ -1,0 +1,15 @@
+Label,Polyester [%],Target,Predicted Target,Actual Class,Predicted Class,Correct
+sample_63-1,68.0,1,1,Higher polyester content,Higher polyester content,True
+sample_56-1,45.0,0,1,Lower polyester content,Higher polyester content,False
+sample_59-1,60.0,1,1,Higher polyester content,Higher polyester content,True
+sample_40-1,50.0,1,1,Higher polyester content,Higher polyester content,True
+sample_43-1,67.0,1,1,Higher polyester content,Higher polyester content,True
+sample_30-1,49.0,0,1,Lower polyester content,Higher polyester content,False
+sample_29-1,47.0,0,1,Lower polyester content,Higher polyester content,False
+sample_45-1-1,85.0,1,0,Higher polyester content,Lower polyester content,False
+sample_39-1,62.0,1,0,Higher polyester content,Lower polyester content,False
+sample_22-1,97.0,1,1,Higher polyester content,Higher polyester content,True
+sample_2-1,65.0,1,1,Higher polyester content,Higher polyester content,True
+sample_53-1,55.0,1,1,Higher polyester content,Higher polyester content,True
+sample_52-1,20.0,0,0,Lower polyester content,Lower polyester content,True
+sample_47-1,0.0,0,1,Lower polyester content,Higher polyester content,False
