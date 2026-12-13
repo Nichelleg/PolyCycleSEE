@@ -12,7 +12,7 @@
 
 **Tier:** 2 — Transfer learning and custom classification  
 
-**Status:** Working, evaluated proof of concept; experimental results and notebooks available. Narrated demo video and final presentation not yet submitted.
+**Status:** Completed and evaluated proof of concept. Development notebooks, experimental results, final presentation slides, and a recorded system demonstration with on-screen explanations are available.
 
 ---
 
@@ -42,8 +42,8 @@ The 50% boundary is an experimental classification threshold, not an established
 ## 3. Demo and project materials
 
 - [Final interactive notebook](notebooks/04_PolyCycleSEE_Multimodal_Fusion.ipynb) — cumulative implementation, evaluation, interactive demo (Section 9), and timing benchmark (Section 10).
-- **Narrated demo video (3–5 minutes):** Link pending recording and upload.
-- **Final presentation:** Pending upload to `docs/presentation.pdf`.
+- [Recorded PolyCycleSEE Demo Video](https://drive.google.com/file/d/1wt6RQWeMULCahXM78v3OezJI94MJlD9Q/view?usp=drive_link) — Screen-recorded interactive demonstration with written explanations, including successful classifications and failure cases.
+- [Final Presentation Slides (PDF)](docs/presentation.pdf) — 11-slide presentation covering the system architecture, experimental results, failure analysis, and lessons learned.
 - [Original Midterm Blueprint](docs/MD_Graf_Nichelle_ITAI1378.pdf)
 - [AI usage log](docs/AI_usage_log.md)
 
@@ -242,7 +242,7 @@ The exported results include [final comparative metrics](results/final_comparati
 | First Working Demo | Frozen MobileNetV2 feature extraction | Complete |
 | Make It Yours | Data validation, RGB and NIR models, multimodal integration | Complete |
 | Improve & Measure | Hyperparameter optimization, comparative evaluation, error analysis and benchmarking | Complete |
-| Package & Present | Interactive demo, README, AI log and exported results; narrated video and final presentation pending | In progress |
+| Package & Present | Interactive demo, README, AI log, exported results, final presentation slides and recorded system demonstration | Complete without narration |
 
 ## 12. Limitations and future directions
 
