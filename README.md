@@ -43,7 +43,7 @@ The 50% boundary is an experimental classification threshold, not an established
 
 - [Final interactive notebook](notebooks/04_PolyCycleSEE_Multimodal_Fusion.ipynb) — cumulative implementation, evaluation, interactive demo (Section 9), and timing benchmark (Section 10).
 - [Recorded PolyCycleSEE Demo Video](https://drive.google.com/file/d/1wt6RQWeMULCahXM78v3OezJI94MJlD9Q/view?usp=drive_link) — Screen-recorded interactive demonstration with written explanations, including successful classifications and failure cases.
-- [Final Presentation Slides (PDF)](docs/presentation.pdf) — 11-slide presentation covering the system architecture, experimental results, failure analysis, and lessons learned.
+- [Final Presentation Slides (PDF)](docs/FP_Graf_Nichelle_ITAI1378.pdf) — 11-slide presentation covering the system architecture, experimental results, failure analysis, and lessons learned.
 - [Original Midterm Blueprint](docs/MD_Graf_Nichelle_ITAI1378.pdf)
 - [AI usage log](docs/AI_usage_log.md)
 
