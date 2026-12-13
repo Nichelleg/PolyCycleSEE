@@ -228,7 +228,7 @@ The interactive widget requires a live notebook runtime; GitHub's static noteboo
 ### Documentation and outputs
 
 - `data/README.md` — dataset information.
-- `docs/` — original Blueprint, proposal, AI usage log and final presentation (pending).
+- [`docs/`](docs/) — Original Blueprint, project proposal, AI usage log, and final presentation slides.
 - [results/](results/) — exported metric tables, sample predictions, sample partitions and visualizations from the original experiment.
 - [requirements.txt](requirements.txt) — Python dependency list.
 
